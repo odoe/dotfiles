@@ -957,6 +957,15 @@ do
       -- See `:help blink-cmp-config-keymap` for defining your own keymap
       preset = 'enter',
 
+      ['<Tab>'] = {
+        function()
+          local s = require('copilot.suggestion')
+          if s.is_visible() then s.accept() return true end
+        end,
+        'snippet_forward',
+        'fallback',
+      },
+
       -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
       --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
     },
@@ -1232,7 +1241,7 @@ vim.keymap.set('n', '<C-l>', '<C-l>h', opts)
 
 -- Floaterm
 -- vim.keymap.set('n', '<leader>gg', '<cmd>FloatermNew lazygit<CR>')
-vim.keymap.set('n', '<leader>ft', '<cmd>FloatermNew<CR>')
+-- vim.keymap.set('n', '<leader>ft', '<cmd>FloatermNew<CR>')
 
 -- Fugitive
 vim.keymap.set('n', '<leader>gs', vim.cmd.Git)
